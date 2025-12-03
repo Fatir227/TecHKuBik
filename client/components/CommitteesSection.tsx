@@ -26,9 +26,23 @@ function getImagePath(name: string): string | undefined {
     "Dr. Mohammed Riyaz Ahmed": "principal.jpg",
     "Dr. A. Syed Mustafa": "mustafa.jpg",
     "Dr. Smitha Kurian": "smitha.jpg",
-    "Dr. Mohammad Aamir Almas": "Aamir.jpg",
+    "Dr.Mohammad Aamir Almas": "aamir.jpg",
     "Dr. Josephine Prem Kumar": "josephine.jpg",
     "Dr. Manjunatha V": "manjunath.jpg",
+    "Mr. Harisha": "harisha.jpg",
+    "Dr.R.Dinesh": "Dinesh.jpg",
+    "Prof. Ateeq Ahmed": "Ateeq.jpg",
+    "Dr. Venkatesan C": "Venkatesanc.jpg",
+    "Dr. Suraiya Tarannum": "Suraiya.jpg",
+    "Dr. Parvathy Thampi": "Parvathy.jpg",
+    "Dr Suhas A R": "Suhas.jpg",
+    "Priyanka Desai": "priyanka.jpg",
+    "Dr Manjunath G Asuti": "manjunath.jpg",
+    "Shaikh Asadur Rehaman": "shaik_asadur.jpg",
+    "Dr Upendra": "upendra.jpg",
+    "Dr Rahul Dasharath Gavas": "rahul.jpg",
+    "Dr. Vilasini": "valsini.jpg",
+    "Dr. B. Loganayagi": "Loganayagi.jpg",
     // Add more mappings as needed
   };
 
@@ -173,6 +187,26 @@ const departmentCoordinators: DepartmentCoordinator[] = [
   },
 ];
 
+// Juries data with 16 members
+const juries: CommitteeRole[] = [
+  { name: "Dr. Josephine Prem Kumar", designation: "Professor, Cambridge Institute of Technology, Bengaluru", image: getImagePath("Dr. Josephine Prem Kumar") },
+  { name: "Mr. Harisha", designation: "CTO and Co-Founder, Karunadu Technologies Pvt Ltd, Bengaluru", image: getImagePath("Mr. Harisha") },
+  { name: "Dr.R.Dinesh", designation: "Professor, Dept. of Information Science & Engineering", image: getImagePath("Dr.R.Dinesh") },
+  { name: "Dr.Mohammad Aamir Almas", designation: "Associate Professor, Dept. of Information Science & Engineering", image: getImagePath("Dr.Mohammad Aamir Almas") },
+  { name: "Prof. Ateeq Ahmed", designation: "Assistant Professor, Dept. of Information Science & Engineering", image: getImagePath("Prof. Ateeq Ahmed") },
+  { name: "Dr. Venkatesan C", designation: "Professor, venkatesanc.ec@hkbk.edu.in", image: getImagePath("Dr. Venkatesan C") },
+  { name: "Dr. Suraiya Tarannum", designation: "Professor, suraiyat.ec@hkbk.edu.in", image: getImagePath("Dr. Suraiya Tarannum") },
+  { name: "Dr. Parvathy Thampi", designation: "Associate Professor, parvathy.ec@hkbk.edu.in", image: getImagePath("Dr. Parvathy Thampi") },
+  { name: "Dr Suhas A R", designation: "Associate Professor, suhasa.ec@hkbk.edu.in", image: getImagePath("Dr Suhas A R") },
+  { name: "Priyanka Desai", designation: "Dept- ECE", image: getImagePath("Priyanka Desai") },
+  { name: "Dr Manjunath G Asuti", designation: "Dept- ECE", image: getImagePath("Dr Manjunath G Asuti") },
+  { name: "Shaikh Asadur Rehaman", designation: "Dept- ECE", image: getImagePath("Shaikh Asadur Rehaman") },
+  { name: "Dr Upendra", designation: "Dept- ECE", image: getImagePath("Dr Upendra") },
+  { name: "Dr Rahul Dasharath Gavas", designation: "Dept- ECE", image: getImagePath("Dr Rahul Dasharath Gavas") },
+  { name: "Dr. Vilasini", designation: "Professor, CSE, HKBKCE", image: getImagePath("Dr. Vilasini") },
+  { name: "Dr. B. Loganayagi", designation: "Professor, Dept. of Information Science & Engineering", image: getImagePath("Dr. B. Loganayagi") },
+];
+
 interface CommitteeRowProps {
   role: CommitteeRole;
 }
@@ -181,8 +215,8 @@ function CommitteeRow({ role }: CommitteeRowProps) {
   const [imageError, setImageError] = React.useState(false);
   
   return (
-    <div className="flex flex-col items-center gap-3 p-4 bg-white rounded-lg border border-gray-100 hover:border-event-primary-blue hover:shadow-md transition-all duration-200 w-48 h-48">
-      <div className="w-32 h-32 flex items-center justify-center bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
+    <div className="flex flex-col items-center gap-3 p-4 bg-white rounded-lg border-2 border-gray-200 hover:border-event-primary-blue hover:shadow-lg transition-all duration-200 w-48 h-48">
+      <div className="w-32 h-32 flex items-center justify-center bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 border border-gray-300">
         {role.image && !imageError ? (
           <img
             src={role.image}
@@ -311,8 +345,21 @@ export default function CommitteesSection() {
             </div>
           </div>
 
-          {/* Co-ordinators */}
+          {/* Juries */}
           <div className="animate-slideUp" style={{ animationDelay: "350ms" }}>
+            <h3 className="text-2xl font-bold text-gray-800 mb-8 flex items-center gap-3">
+              <div className="h-1 w-6 bg-event-accent-red rounded"></div>
+              Juries
+            </h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-6 justify-center">
+              {juries.map((jury, index) => (
+                <CommitteeRow key={index} role={jury} />
+              ))}
+            </div>
+          </div>
+
+          {/* Co-ordinators */}
+          <div className="animate-slideUp" style={{ animationDelay: "400ms" }}>
             <h3 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
               <div className="h-1 w-6 bg-event-primary-blue rounded"></div>
               Co-ordinators
@@ -333,7 +380,7 @@ export default function CommitteesSection() {
           </div>
 
           {/* Advisory Committee */}
-          <div className="animate-slideUp" style={{ animationDelay: "400ms" }}>
+          <div className="animate-slideUp" style={{ animationDelay: "450ms" }}>
             <h3 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
               <div className="h-1 w-6 bg-event-accent-red rounded"></div>
               Advisory Committee
@@ -354,7 +401,7 @@ export default function CommitteesSection() {
           </div>
 
           {/* Department Level Coordinators */}
-          <div className="animate-slideUp" style={{ animationDelay: "500ms" }}>
+          <div className="animate-slideUp" style={{ animationDelay: "550ms" }}>
             <h3 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
               <div className="h-1 w-6 bg-event-gold rounded"></div>
               Department Level Co-ordinators

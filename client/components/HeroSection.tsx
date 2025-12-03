@@ -1,6 +1,46 @@
 import { useState, useEffect } from "react";
 import { Calendar, MapPin, Download, ArrowRight } from "lucide-react";
 
+// TypeScript declarations for Vanta
+declare global {
+  interface Window {
+    VANTA?: {
+      GLOBE: (options: {
+        el: string;
+        mouseControls?: boolean;
+        touchControls?: boolean;
+        gyroControls?: boolean;
+        minHeight?: number;
+        minWidth?: number;
+        scale?: number;
+        scaleMobile?: number;
+        color?: number;
+        color2?: number;
+        backgroundColor?: number;
+        size?: number;
+        points?: number;
+        maxDistance?: number;
+        spacing?: number;
+        speed?: number;
+        rotationSpeed?: number;
+      }) => {
+        destroy: () => void;
+      };
+    };
+  }
+}
+
+// Load Vanta scripts dynamically
+const loadScript = (src: string) => {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+};
+
 interface TimeRemaining {
   days: number;
   hours: number;
@@ -15,6 +55,55 @@ export default function HeroSection() {
     minutes: 0,
     seconds: 0,
   });
+
+  useEffect(() => {
+    // Initialize Vanta Globe effect
+    const initVanta = async () => {
+      try {
+        // Load THREE.js
+        await loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js");
+        // Load Vanta Globe
+        await loadScript("https://cdn.jsdelivr.net/npm/vanta/dist/vanta.globe.min.js");
+        
+        // Initialize Vanta Globe
+        if (window.VANTA && window.VANTA.GLOBE) {
+          const vantaEffect = window.VANTA.GLOBE({
+            el: "#hero-background",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 400.00,
+            minWidth: 200.00,
+            scale: 0.60,
+            scaleMobile: 0.50,
+            color: 0xfc0918,
+            color2: 0xef0505,
+            backgroundColor: 0xefecf9,
+            size: 2.50,
+            points: 15.0,
+            maxDistance: 25.0,
+            spacing: 20.0,
+            speed: 2.0,
+            rotationSpeed: 0.5
+          });
+          
+          // Store the effect reference for cleanup
+          (window as any).vantaEffect = vantaEffect;
+        }
+      } catch (error) {
+        console.error("Failed to load Vanta:", error);
+      }
+    };
+
+    initVanta();
+
+    // Cleanup
+    return () => {
+      if ((window as any).vantaEffect && (window as any).vantaEffect.destroy) {
+        (window as any).vantaEffect.destroy();
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const calculateTimeRemaining = () => {
@@ -40,35 +129,49 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50 pt-20 pb-12"
+      className="min-h-screen pt-20 pb-12"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Vanta Globe Background - Extended Height */}
+      <div 
+        id="hero-background" 
+        className="absolute top-0 left-0 right-0 h-[85vh] z-0"
+        style={{ backgroundColor: '#efecf9' }}
+      />
+      
+      {/* Content Container */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <div className="flex flex-col justify-center space-y-6 animate-fadeIn">
             <div className="space-y-3">
+              <h1 className="text-7xl lg:text-8xl font-bold leading-tight -mb-2">
+                <span className="text-red-600">Tec</span>
+                <span className="text-blue-600">HK</span>
+                <span className="text-red-600">u</span>
+                <span className="text-blue-600">B</span>
+                <span className="text-red-600">i</span>
+                <span className="text-blue-600">K</span>
+              </h1>
+              <p className="text-lg lg:text-xl font-medium text-gray-700 mb-2 pl-12">
+                <span className="text-red-600">T</span>alent & Technology leading transformatio<span className="text-blue-600">n</span>
+              </p>
               <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
                 <span className="text-event-primary-blue">National Level</span>
                 <br />
                 <span className="text-event-accent-red">PROJECT EXPO</span>
                 <br />
-                <span className="text-gray-800">2025</span>
-                <span className="text-event-accent-red font-bold"> 4th and 5th December</span>
+                <span className="text-event-primary-blue">4th and 5th Dec </span>
+                <span className="text-event-accent-red font-bold">2025</span>
               </h1>
             </div>
 
             <p className="text-lg text-gray-600 leading-relaxed max-w-xl">
-              Celebrating innovation, creativity, and technical excellence of
-              young minds.
+              The Project Competition highlights the creativity of young minds developing practical solutions to everyday challenges. By applying technology to local problems, students showcase their knowledge, innovation, and technical skills in Computer and Information Science. This exhibition reflects their competence, professionalism, and problem‑solving abilities as future engineers.
             </p>
 
             <div className="space-y-3 pt-4">
               <div className="flex items-center gap-3 text-gray-700">
-                <Calendar className="h-5 w-5 text-event-accent-red" />
-                <span className="font-medium">
-                  4th and 5th December 2025 | 9:00 AM Onwards
-                </span>
-              </div>
+                </div>
               <div className="flex items-start gap-3 text-gray-700">
                 <MapPin className="h-5 w-5 text-event-accent-red flex-shrink-0 mt-0.5" />
                 <span className="font-medium">
@@ -94,19 +197,19 @@ export default function HeroSection() {
 
           {/* Right Side - GIF Animation */}
           <div className="flex items-center justify-center">
-            <div className="relative w-full max-w-lg">
+            <div className="relative w-full max-w-sm">
               {/* Subtle glow effect */}
               <div className="absolute -inset-2 bg-gradient-to-r from-event-primary-blue/20 via-event-accent-red/20 to-event-primary-blue/20 rounded-3xl blur-2xl"></div>
               
               {/* Modern minimal card */}
-              <div className="relative bg-white/80 backdrop-blur-sm rounded-3xl p-6 shadow-2xl border border-gray-100/50 overflow-hidden">
+              <div className="relative bg-white/80 backdrop-blur-sm rounded-3xl p-3 shadow-2xl border border-gray-100/50 overflow-hidden">
                 {/* Subtle gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-br from-blue-50/30 via-transparent to-red-50/30 pointer-events-none"></div>
                 
                 {/* GIF Container */}
                 <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-gray-50 to-white">
                   <img
-                    src="/hero.gif"
+                    src="/win.jpeg"
                     alt="Innovation & Excellence"
                     className="w-full h-auto object-cover"
                     onError={(e) => {
@@ -127,6 +230,29 @@ export default function HeroSection() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Participants Count */}
+        <div className="mt-16 pt-12 border-t border-gray-200">
+          <h3 className="text-center text-xl font-bold text-gray-800 mb-8">
+            Participants Count
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+            {[
+              { label: "External Participants", value: "100+" },
+              { label: "Internal Participants", value: "150+" },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="bg-white rounded-lg p-6 shadow-md border border-gray-100 text-center hover:shadow-lg transition-shadow"
+              >
+                <div className="text-4xl font-bold text-event-accent-red">
+                  {item.value}
+                </div>
+                <div className="text-sm text-gray-600 mt-2">{item.label}</div>
+              </div>
+            ))}
           </div>
         </div>
 
